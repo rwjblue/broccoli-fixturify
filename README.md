@@ -1,6 +1,6 @@
 # Broccoli Fixturify
 
-[![Build Status](https://travis-ci.org/rwjblue/broccoli-fixturify.svg?branch=master)](https://travis-ci.org/rwjblue/broccoli-fixturify)
+[![CI](https://github.com/rwjblue/broccoli-fixturify/actions/workflows/ci.yml/badge.svg)](https://github.com/rwjblue/broccoli-fixturify/actions/workflows/ci.yml)
 
 ## Usage
 
@@ -9,25 +9,31 @@ Create a Broccoli source node whose contents are created by
 the file system:
 
 ```javascript
-var Fixturify = require('broccoli-fixturify');
+import Fixturify from 'broccoli-fixturify';
 
-var desiredDirectory = {
+const desiredDirectory = {
   'foo.txt': 'foo.txt contents',
   'subdir': {
     'bar.txt': 'bar.txt contents'
   }
 }
 
-var node = new Fixturify(desiredDirectory);
+const node = new Fixturify(desiredDirectory);
 ```
+
+This package is ESM only and needs Node 14.14 or newer.
 
 ## Documentation
 
-### `new Fixturify(fixturifyObjectTree)`
+### `new Fixturify(fixturifyObjectTree, options)`
 
 `fixturifyObjectTree` *{Object}*
 
 This will be used by `fixturify` to generate a directory tree based on the file input.
+
+`options.annotation` *{String}*
+
+Optional. Describes this node in build output, to tell instances apart.
 
 ## ZOMG!!! TESTS?!?!!?
 
@@ -35,9 +41,9 @@ I know, right?
 
 Running the tests:
 
-```javascript
-npm install
-npm test
+```sh
+pnpm install
+pnpm test
 ```
 
 ## License
